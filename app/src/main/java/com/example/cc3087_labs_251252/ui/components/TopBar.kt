@@ -25,6 +25,8 @@ fun TopBar(
     onTabSelected: (String) -> Unit,
     shortReadsOnly: Boolean,
     onShortReadsOnlyChange: (Boolean) -> Unit,
+    applauseCount: Int,
+    onApplaud: () -> Unit,
     modifier: Modifier = Modifier
 ) {
 
@@ -104,6 +106,16 @@ fun TopBar(
                 fontWeight = if (selectedTab == "Destacados") FontWeight.Bold else FontWeight.Normal,
                 modifier = Modifier.clickable{onTabSelected("Destacados")}
             )
+        }
+        Row(
+            modifier = Modifier.clickable {
+                onApplaud()
+            },
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(text = "Aplausos")
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(text = applauseCount.toString())
         }
 
         Spacer(modifier = Modifier.height(12.dp))

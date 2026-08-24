@@ -21,6 +21,7 @@ fun ArticuloScreen(
     var search by remember{ mutableStateOf("") }
     var selectedTab by remember { mutableStateOf("Para ti") }
     var shortReadsOnly by remember { mutableStateOf(false) }
+    var applauseCount by remember { mutableStateOf(0) }
 
     val filteredArticles = articles.filter { article ->
 
@@ -38,7 +39,6 @@ fun ArticuloScreen(
         val matchesShortReads = if (shortReadsOnly) article.readingMinutes <= 5 else true
 
 
-
         matchesSearch && matchesTab && matchesShortReads
     }
 
@@ -52,7 +52,12 @@ fun ArticuloScreen(
             selectedTab = selectedTab,
             onTabSelected = { selectedTab = it },
             shortReadsOnly = shortReadsOnly,
-            onShortReadsOnlyChange = { shortReadsOnly = it }
+            onShortReadsOnlyChange = { shortReadsOnly = it },
+            applauseCount = applauseCount,
+            onApplaud = {
+                applauseCount++
+            }
+
         )
 
         filteredArticles.forEach { article ->
