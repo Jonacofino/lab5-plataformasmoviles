@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
                 ) { innerPadding ->
 
                     ArticuloScreen(
-                        articulos = ListDataArticle.articulo,
+                        articles = ListDataArticle.articles,
                         modifier = Modifier.padding(innerPadding)
                     )
                 }

@@ -1,17 +1,14 @@
 package com.example.cc3087_labs_251252.ui.components
-import com.example.cc3087_labs_251252.model.Articulo
+import com.example.cc3087_labs_251252.model.Article
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.cc3087_labs_251252.data.ListDataArticle
@@ -20,7 +17,7 @@ import com.example.cc3087_labs_251252.data.ListDataArticle
 
 @Composable
 fun ArticuloItem(
-    articulo: Articulo,
+    article: Article,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -40,7 +37,7 @@ fun ArticuloItem(
                 Spacer(Modifier.width(6.dp))
 
                 Text(
-                    text = articulo.author
+                    text = article.author
                 )
             }
 
@@ -48,20 +45,20 @@ fun ArticuloItem(
 
             //Título
             Text(
-                text = articulo.title
+                text = article.title
             )
             Spacer(Modifier.height(12.dp))
 
             //Resumen
             Text(
-                text = articulo.summary
+                text = article.excerpt
             )
 
             Spacer(Modifier.height(10.dp))
 
             //tiempo de lectura y fecha
             Text(
-                text = "${articulo.minutesLecture} min de lectura - ${articulo.date}"
+                text = "${article.readingMinutes} min de lectura - ${article.date}"
             )
         }
 
@@ -78,5 +75,5 @@ fun ArticuloItem(
 @Preview(showBackground = true)
 @Composable
 fun ArticuloItemPreview(){
-    ArticuloItem(articulo = ListDataArticle.articulo[0])
+    ArticuloItem(article = ListDataArticle.articles[0])
 }

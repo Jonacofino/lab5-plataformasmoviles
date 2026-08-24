@@ -13,9 +13,22 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.material3.TextField
+import androidx.compose.material3.Switch
+import androidx.compose.foundation.clickable
 
 @Composable
-fun TopBar(modifier: Modifier = Modifier) {
+fun TopBar(
+    search: String,
+    onSearchChange: (String) -> Unit,
+    selectedTab: String,
+    onTabSelected: (String) -> Unit,
+    shortReadsOnly: Boolean,
+    onShortReadsOnlyChange: (Boolean) -> Unit,
+    applauseCount: Int,
+    onApplaud: () -> Unit,
+    modifier: Modifier = Modifier
+) {
 
     Column(
         modifier = modifier
@@ -75,9 +88,48 @@ fun TopBar(modifier: Modifier = Modifier) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            Text("Para ti")
-            Text("Siguiendo")
-            Text("Destacados")
+            Text(
+                text = "Para ti",
+                color = if(selectedTab == "Para ti") Color.Black else Color.Gray,
+                fontWeight = if (selectedTab == "Para ti") FontWeight.Bold else FontWeight.Normal,
+                modifier = Modifier.clickable{onTabSelected("Para ti")}
+            )
+            Text(
+                text = "Siguiendo",
+                color = if(selectedTab == "Siguiendo") Color.Black else Color.Gray,
+                fontWeight = if (selectedTab == "Siguiendo") FontWeight.Bold else FontWeight.Normal,
+                modifier = Modifier.clickable{onTabSelected("Siguiendo")}
+            )
+            Text(
+                text = "Destacados",
+                color = if(selectedTab == "Destacados") Color.Black else Color.Gray,
+                fontWeight = if (selectedTab == "Destacados") FontWeight.Bold else FontWeight.Normal,
+                modifier = Modifier.clickable{onTabSelected("Destacados")}
+            )
         }
+        Row(
+            modifier = Modifier.clickable {
+                onApplaud()
+            },
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(text = "Aplausos")
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(text = applauseCount.toString())
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Campo de búsqueda
+        TextField(
+            value = search,
+            onValueChange = onSearchChange,
+            label = { Text("Buscar") },
+            placeholder = { Text("Buscar por título o autor") }
+        )
+        Switch(
+            checked = shortReadsOnly,
+            onCheckedChange = onShortReadsOnlyChange
+        )
     }
 }
